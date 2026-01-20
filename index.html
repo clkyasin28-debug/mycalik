@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Çalık Yazılım | Global Dijital Ajans</title>
+    
+    <meta name="description" content="Çalık Yazılım - İstanbul merkezli profesyonel web tasarım, SEO, web yazılım ve e-ticaret ajansı. Markanızı dijital dünyada büyütüyoruz.">
+    <meta name="keywords" content="web tasarım, istanbul web ajansı, çalık yazılım, seo uzmanı, e-ticaret sitesi, kurumsal kimlik, web yazılım, kullanıcı deneyimi">
+    <meta name="author" content="Mustafa Çalık">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://calikyazilim.com">
+
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.59/build/spline-viewer.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TEMEL AYARLAR --- */
+        :root { --bg: #000; --text: #fff; --card-bg: #0a0a0a; --border: #222; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'Manrope', sans-serif; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+        ul { list-style: none; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader-text { font-family: 'Orbitron'; font-weight: 900; font-size: 1.8rem; color: #fff; letter-spacing: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+        body.loaded #preloader { opacity: 0; visibility: hidden; }
+
+        /* --- ARKA PLAN & SPLINE GİZLEYİCİ --- */
+        #fixed-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            opacity: 0.5; pointer-events: none;
+        }
+        
+        /* GÖRÜNMEZ KALKAN (SAĞ ALTTAKİ LOGOYU KAPATIR) */
+        .spline-cover { 
+            position: fixed; bottom: 0; right: 0; 
+            width: 160px; height: 60px; 
+            background: #000; /* Arkaplanla aynı renk */
+            z-index: 999; /* En üstte */
+            pointer-events: auto; /* Tıklamayı engeller */
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent); backdrop-filter: blur(5px);
+        }
+        .logo-text { font-family: 'Orbitron'; font-weight: 900; font-size: 1.6rem; text-shadow: 0 0 20px rgba(0,0,0,0.8); letter-spacing: 1px; }
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .h-phone {
+            display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 30px;
+            background: rgba(0,0,0,0.5); transition: 0.3s;
+        }
+        .h-phone:hover { background: #fff; color: #000; border-color: #fff; }
+        
+        .lang-wrap { position: relative; cursor: pointer; }
+        .lang-btn { font-size: 1.4rem; color: #fff; display: flex; align-items: center;}
+        .lang-menu {
+            position: absolute; top: 160%; right: 0; background: #0f0f0f; border: 1px solid #333;
+            border-radius: 8px; width: 140px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: 0.3s;
+        }
+        .lang-wrap:hover .lang-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .l-opt { display: flex; align-items: center; gap: 10px; padding: 12px; font-size: 0.9rem; color: #ccc; border-bottom: 1px solid #222; }
+        .l-opt:hover { background: #222; color: #fff; }
+
+        .menu-btn { width: 35px; height: 24px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+        .bar { width: 100%; height: 2px; background: #fff; transition: 0.4s; }
+        .menu-btn.active .bar:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+        .menu-btn.active .bar:nth-child(2) { opacity: 0; }
+        .menu-btn.active .bar:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+        /* --- NAV OVERLAY --- */
+        .nav-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #000; z-index: 998;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: 0.5s;
+        }
+        .nav-overlay.open { opacity: 1; visibility: visible; }
+        .nav-links a { font-size: 2.5rem; font-weight: 800; color: #666; margin: 15px 0; font-family: 'Orbitron'; text-transform: uppercase; }
+        .nav-links a:hover { color: #fff; letter-spacing: 2px; }
+
+        /* --- SCROLL SECTIONS --- */
+        .scroll-sec {
+            min-height: 100vh; width: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 0 5%;
+            position: relative; z-index: 2;
+        }
+        .hero-sub { font-size: 1.1rem; color: #aaa; margin-bottom: 30px; letter-spacing: 4px; font-weight: 600; text-transform: uppercase;}
+        .hero-main {
+            font-size: 4rem; line-height: 1.1; font-weight: 800;
+            background: linear-gradient(to right, #fff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-family: 'Manrope'; max-width: 1100px; min-height: 150px;
+        }
+        .cursor { display: inline-block; width: 4px; height: 60px; background: #fff; animation: blink 1s infinite; vertical-align: bottom; margin-left: 5px;}
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .fill-text {
+            font-family: 'Manrope'; font-size: 3.5rem; font-weight: 700; line-height: 1.3;
+            color: rgba(255,255,255,0.1); background: linear-gradient(to bottom, #fff 50%, rgba(255,255,255,0.1) 50%);
+            background-size: 100% 220%; background-position: 0% 100%; -webkit-background-clip: text; transition: background-position 1s ease-out;
+        }
+        .fill-text.active { background-position: 0% 0%; color: transparent; }
+
+        /* --- HİZMETLER (VİDEO STYLE) --- */
+        #services-grid-sec { background: #000; padding: 120px 5%; position: relative; z-index: 2; border-top: 1px solid #111; }
+        .srv-header { text-align: center; margin-bottom: 70px; }
+        .srv-header h2 { font-size: 3rem; margin-bottom: 20px; font-family: 'Manrope'; font-weight: 700;}
+        .srv-header p { color: #888; max-width: 700px; margin: 0 auto; line-height: 1.7; font-size: 1.05rem; }
+
+        .srv-grid-layout { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1400px; margin: 0 auto; }
+        
+        .srv-grid-card {
+            background: #0e0e0e; border: 1px solid #1f1f1f; border-radius: 12px;
+            padding: 25px; width: calc(20% - 16px); min-width: 240px; height: 220px; 
+            position: relative; transition: 0.4s ease; cursor: default; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+        }
+        .srv-grid-card:hover { border-color: #777; background: #141414; transform: translateY(-5px); box-shadow: 0 10px 40px rgba(255,255,255,0.05); }
+        
+        .sg-icon { font-size: 2.2rem; color: #fff; opacity: 0.7; transition: 0.3s; }
+        .sg-title { font-size: 1.3rem; font-weight: 600; color: #ccc; letter-spacing: -0.5px; transition: 0.3s; }
+        
+        .srv-grid-card:hover .sg-icon { opacity: 1; transform: scale(1.1); }
+        .srv-grid-card:hover .sg-title { color: #fff; }
+
+        /* --- İLK İZLENİM (KULLANICI GÖRSELİ) --- */
+        #first-impression { background: #000; padding: 120px 5%; position: relative; z-index: 2; border-top: 1px solid #111; overflow: hidden; }
+        .fi-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 80px; max-width: 1300px; margin: 0 auto; }
+        .fi-image-box {
+            flex: 1; height: 550px; border-radius: 20px; overflow: hidden; position: relative;
+            transform: translateX(-100px); opacity: 0; transition: 1s ease-out;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid #222;
+        }
+        .fi-image-box.active { transform: translateX(0); opacity: 1; }
+        
+        /* BURASI ÖNEMLİ: KENDİ GÖRSELİN */
+        .fi-image-box img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            /* İstersen buradaki filtreyi kaldırabilirsin */
+            filter: contrast(1.1); 
+        }
+        
+        .fi-content { flex: 1; text-align: left; transform: translateX(100px); opacity: 0; transition: 1s ease-out; }
+        .fi-content.active { transform: translateX(0); opacity: 1; }
+        .fi-content h2 { font-size: 3.2rem; line-height: 1.1; font-weight: 800; margin-bottom: 25px; color: #fff; letter-spacing: -1px; }
+        .fi-subtitle { font-size: 1.2rem; color: #ccc; margin-bottom: 25px; font-weight: 500; line-height: 1.6; border-left: 3px solid #fff; padding-left: 20px; }
+        .fi-text { font-size: 1rem; color: #888; line-height: 1.8; margin-bottom: 40px; }
+        .btn-glow {
+            display: inline-block; padding: 16px 45px; background: #fff; color: #000;
+            border-radius: 50px; font-weight: 700; transition: 0.3s; font-size: 1rem;
+        }
+        .btn-glow:hover { box-shadow: 0 0 30px rgba(255,255,255,0.3); transform: scale(1.05); }
+
+        /* --- STATS --- */
+        #stats {
+            padding: 100px 5%; background: #050505; position: relative; z-index: 2; border-top: 1px solid #111;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+            background-size: cover; background-position: center; background-blend-mode: overlay;
+        }
+        .stats-overlay { background: rgba(0,0,0,0.92); position: absolute; top:0; left:0; width:100%; height:100%; }
+        .stats-content { position: relative; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 80px; text-align: center; }
+        .stat-item h2 { font-size: 4.5rem; font-weight: 800; font-family: 'Orbitron'; margin-bottom: 10px; background: linear-gradient(to bottom, #fff, #555); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+        .stat-item p { color: #888; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;}
+
+        /* --- REFERANSLAR --- */
+        #references { background: #000; padding: 120px 5%; border-top: 1px solid #111; position: relative; z-index: 2; }
+        .sec-head { font-size: 3rem; margin-bottom: 60px; color: #fff; font-weight: 300; text-align: center; }
+        .sec-head b { font-weight: 800; }
+        .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; max-width: 1400px; margin: 0 auto; }
+        .ref-card { 
+            position: relative; height: 300px; border-radius: 12px; overflow: hidden; 
+            border: 1px solid #222; cursor: pointer; transition: 0.4s;
+        }
+        .ref-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; opacity: 0.7; }
+        .ref-card:hover { border-color: #fff; transform: translateY(-10px); }
+        .ref-card:hover img { transform: scale(1.1); opacity: 0.4; }
+        .ref-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            z-index: 2; transform: translateY(10px); transition: 0.4s;
+        }
+        .ref-card:hover .ref-info { transform: translateY(0); }
+        .ref-info h4 { font-size: 1.4rem; margin-bottom: 5px; color: #fff; font-weight: 700; }
+        .ref-info span { color: #aaa; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- PRICING --- */
+        #pricing { padding: 120px 5%; background: #000; border-top: 1px solid #111; position: relative; z-index: 2; }
+        .price-wrap { display: flex; justify-content: center; gap: 40px; margin-top: 60px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .price-card { 
+            flex: 1; background: rgba(255, 255, 255, 0.03); border: 1px solid #333; 
+            padding: 50px 40px; border-radius: 20px; text-align: center; transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(10px); position: relative; overflow: hidden;
+        }
+        .price-card:hover { transform: translateY(-20px) scale(1.02); border-color: #777; box-shadow: 0 20px 60px rgba(255,255,255,0.05); }
+        .price-card.feat { border: 1px solid rgba(255, 255, 255, 0.2); background: linear-gradient(145deg, rgba(30,30,30,0.9), rgba(10,10,10,0.95)); }
+        .price-card.feat:hover { box-shadow: 0 0 50px rgba(255, 255, 255, 0.1); }
+        .p-title { font-size: 1.1rem; color: #888; letter-spacing: 3px; margin-bottom: 20px; text-transform: uppercase; }
+        .feat .p-title { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        .p-amt { font-size: 3.5rem; font-weight: 800; margin-bottom: 30px; color: #fff; font-family: 'Manrope'; }
+        .p-list { text-align: left; margin-bottom: 40px; padding-left: 10px; }
+        .p-list li { color: #999; margin: 18px 0; font-size: 1rem; display: flex; align-items: center; gap: 15px; }
+        .p-list li i { color: #fff; font-size: 0.9rem; }
+        .p-btn { display: block; width: 100%; padding: 18px; border-radius: 12px; background: transparent; border: 1px solid #444; color: #fff; font-weight: 700; transition: 0.3s; }
+        .p-btn:hover { background: #fff; color: #000; border-color: #fff; }
+        .feat .p-btn { background: #fff; color: #000; border: none; }
+        .feat .p-btn:hover { background: #ccc; }
+
+        footer { padding: 50px 5%; background: #020202; border-top: 1px solid #222; text-align: center; position: relative; z-index: 2; }
+        
+        @media (max-width: 1024px) {
+            .hero-main, .fill-text { font-size: 2.5rem; }
+            .srv-grid-card { width: 45%; } 
+            .fi-wrapper { flex-direction: column; gap: 50px; }
+            .fi-image-box { width: 100%; height: 400px; transform: translateY(50px); }
+            .fi-content { transform: translateY(50px); }
+            .ref-grid { grid-template-columns: 1fr; }
+            .price-wrap { flex-direction: column; }
+            header { padding: 20px 5%; }
+            .h-phone span { display: none; }
+        }
+        @media (max-width: 600px) {
+            .srv-grid-card { width: 100%; } 
+            .stat-item h2 { font-size: 3rem; }
+            .p-amt { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-text">ÇALIK YAZILIM</div></div>
+
+    <header>
+        <div class="logo-text">ÇALIK YAZILIM</div>
+        <div class="header-right">
+            <a href="tel:+905447213909" class="h-phone"><i class="fas fa-phone"></i><span>+90 544 721 39 09</span></a>
+            <div class="lang-wrap">
+                <div class="lang-btn"><i class="fas fa-globe"></i></div>
+                <div class="lang-menu">
+                    <div class="l-opt" onclick="setLang('tr')"><span class="fi fi-tr"></span> TR</div>
+                    <div class="l-opt" onclick="setLang('en')"><span class="fi fi-us"></span> EN</div>
+                    <div class="l-opt" onclick="setLang('de')"><span class="fi fi-de"></span> DE</div>
+                    <div class="l-opt" onclick="setLang('es')"><span class="fi fi-es"></span> ES</div>
+                </div>
+            </div>
+            <div class="menu-btn" onclick="toggleMenu()"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+        </div>
+    </header>
+
+    <div class="nav-overlay">
+        <div class="nav-links">
+            <a onclick="toggleMenu()" href="#home">ANASAYFA</a>
+            <a onclick="toggleMenu()" href="#services-grid-sec">HİZMETLER</a>
+            <a onclick="toggleMenu()" href="#first-impression">VİZYON</a>
+            <a onclick="toggleMenu()" href="#references">REFERANSLAR</a>
+            <a onclick="toggleMenu()" href="#pricing">FİYATLAR</a>
+        </div>
+    </div>
+
+    <div id="fixed-bg">
+        <spline-viewer url="https://prod.spline.design/Bb6frOMj4tG9ZkK5/scene.splinecode" loading-anim-type="none"></spline-viewer>
+        <div class="spline-cover"></div>
+    </div>
+
+    <section class="scroll-sec" id="home">
+        <div class="hero-sub" id="hero-st">PROFESYONEL DİJİTAL AJANS</div>
+        <div><span class="hero-main" id="typing-text"></span><span class="cursor"></span></div>
+    </section>
+
+    <section class="scroll-sec">
+        <h2 class="fill-text reveal" id="txt-vision">Tasarımın evrensel bir dil olduğuna inanıyoruz!</h2>
+    </section>
+    <section class="scroll-sec">
+        <h2 class="fill-text reveal" id="txt-culture">Çünkü iyi bir tasarım, farklı kültürlerdeki insanları bile etkilemeyi başarır.</h2>
+    </section>
+
+    <section id="services-grid-sec">
+        <div class="srv-header">
+            <h2 id="srv-h">Hizmetlerimizi Keşfedin</h2>
+            <p id="srv-sub">Büyük bir ekip, küresel bir vizyon! İşletmenizin tüm dijital ihtiyaçlarını tek bir çatı altında topluyoruz.</p>
+        </div>
+        <div class="srv-grid-layout">
+            <div class="srv-grid-card">
+                <i class="fas fa-search sg-icon"></i><div class="sg-title" id="sg-1">SEO</div>
+            </div>
+            <div class="srv-grid-card">
+                <i class="fas fa-layer-group sg-icon"></i><div class="sg-title" id="sg-2">UI & UX</div>
+            </div>
+            <div class="srv-grid-card">
+                <i class="fas fa-laptop-code sg-icon"></i><div class="sg-title" id="sg-3">Web Tasarım</div>
+            </div>
+            <div class="srv-grid-card">
+                <i class="fas fa-code sg-icon"></i><div class="sg-title" id="sg-4">Web Yazılım</div>
+            </div>
+            <div class="srv-grid-card">
+                <i class="fas fa-shopping-cart sg-icon"></i><div class="sg-title" id="sg-5">E-Ticaret</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="first-impression">
+        <div class="fi-wrapper">
+            <div class="fi-image-box reveal-slide-right">
+                <img src="gorsel.png" alt="Neon Görsel">
+            </div>
+            <div class="fi-content reveal-slide-left">
+                <h2 id="fi-h">İlk izlenim son şansınız olabilir.</h2>
+                <div class="fi-subtitle" id="fi-sub">Her bir piksel, her bir renk, tasarımın karakterini belirler ve ziyaretçisine bir hikaye anlatır.</div>
+                <p class="fi-text" id="fi-p">Kurumsal kimliğiniz, markanızın ruhudur ve bu ruhu dijital dünyada doğru bir şekilde yansıtmak, müşteri güveni ve marka sadakati açısından hayati öneme sahiptir. Premium bir web sitesi tasarlamak, bu kimliği zarif ve etkileyici bir şekilde sergilemenin en etkili yoludur. Her bir tasarım elementi, markanızın özgünlüğünü ve profesyonelliğini ön plana çıkarır.</p>
+                <a href="https://wa.me/905447213909" class="btn-glow" id="fi-btn">Bizimle Tanışın</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="stats-overlay"></div>
+        <div class="stats-content">
+            <div class="stat-item"><h2 id="st-1">+50</h2><p id="st-t1">Profesyonel Proje</p></div>
+            <div class="stat-item"><h2 id="st-2">+3</h2><p id="st-t2">Hizmet Verilen Ülke</p></div>
+            <div class="stat-item"><h2 id="st-3">%100</h2><p id="st-t3">Müşteri Memnuniyeti</p></div>
+        </div>
+    </section>
+
+    <section id="references">
+        <h2 class="sec-head" id="ref-h">Referanslarımız</h2>
+        <div class="ref-grid">
+            <a href="https://frenciomer.com.tr" target="_blank" class="ref-card">
+                <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&q=80&w=1000" alt="Frenci Ömer">
+                <div class="ref-info"><h4>Frenci Ömer</h4><span>Kurumsal Web Sitesi</span></div>
+            </a>
+            <a href="https://borakoltukyikama.com.tr" target="_blank" class="ref-card">
+                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&q=80&w=1000" alt="Bora Koltuk">
+                <div class="ref-info"><h4>Bora Koltuk Yıkama</h4><span>Hizmet Sektörü</span></div>
+            </a>
+            <a href="https://profesorfrenciselami.com.tr" target="_blank" class="ref-card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1000" alt="Prof Selami">
+                <div class="ref-info"><h4>Prof. Frenci Selami</h4><span>Oto Servis</span></div>
+            </a>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="sec-head" id="prc-h">Paketler</h2>
+        <div class="price-wrap">
+            <div class="price-card">
+                <div class="p-title" id="p1-t">BAŞLANGIÇ</div>
+                <div class="p-amt">3.500₺</div>
+                <ul class="p-list">
+                    <li><i class="fas fa-check"></i> <span id="p1-f1">Kurumsal Tasarım</span></li>
+                    <li><i class="fas fa-check"></i> <span id="p1-f2">Mobil Uyumlu</span></li>
+                    <li><i class="fas fa-check"></i> <span id="p1-f3">Temel SEO</span></li>
+                </ul>
+                <a href="https://wa.me/905447213909" class="p-btn" id="p-btn1">Seç</a>
+            </div>
+            <div class="price-card feat">
+                <div class="p-title" id="p2-t">PROFESYONEL</div>
+                <div class="p-amt">5.000₺</div>
+                <ul class="p-list">
+                    <li><i class="fas fa-check"></i> <span id="p2-f1">Özel Yönetim Paneli</span></li>
+                    <li><i class="fas fa-check"></i> <span id="p2-f2">Gelişmiş SEO</span></li>
+                    <li><i class="fas fa-check"></i> <span id="p2-f3">Sosyal Medya</span></li>
+                    <li><i class="fas fa-check"></i> <span id="p2-f4">7/24 Destek</span></li>
+                </ul>
+                <a href="https://wa.me/905447213909" class="p-btn" id="p-btn2">Seç</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="font-family:'Orbitron'; font-size:1.5rem; margin-bottom:20px;">ÇALIK YAZILIM</div>
+        <div style="color:#555;">© 2026 Tüm Hakları Saklıdır.</div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => { document.body.classList.add('loaded'); initTypewriter(); }, 1000);
+        });
+
+        function toggleMenu() {
+            document.querySelector('.menu-btn').classList.toggle('active');
+            document.querySelector('.nav-overlay').classList.toggle('open');
+        }
+
+        // --- TYPEWRITER LOGIC WITH RESET ---
+        let typeTimeout = null;
+        let texts = ["Kreatif Web Tasarım.", "Markanızı Büyüten Çözümler.", "Dijitalin Gücü."];
+        let count = 0; let index = 0; let currentText = ""; let letter = ""; let isTyping = false;
+
+        function initTypewriter() { 
+            if(!isTyping) type(); 
+        }
+
+        function type() {
+            isTyping = true;
+            if (count === texts.length) count = 0;
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            
+            const target = document.getElementById('typing-text');
+            if(target) target.textContent = letter;
+            
+            if (letter.length === currentText.length) {
+                typeTimeout = setTimeout(erase, 2000);
+            } else {
+                typeTimeout = setTimeout(type, 50);
+            }
+        }
+
+        function erase() {
+            letter = currentText.slice(0, --index);
+            const target = document.getElementById('typing-text');
+            if(target) target.textContent = letter;
+            
+            if (letter.length === 0) {
+                count++;
+                typeTimeout = setTimeout(type, 500);
+            } else {
+                typeTimeout = setTimeout(erase, 30);
+            }
+        }
+
+        // --- SCROLL REVEAL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+                else entry.target.classList.remove('active');
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- SLIDE REVEAL ---
+        const slideObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.3 });
+        
+        document.querySelectorAll('.fi-image-box').forEach(el => slideObserver.observe(el));
+        document.querySelectorAll('.fi-content').forEach(el => slideObserver.observe(el));
+
+        // --- LANGUAGE SYSTEM ---
+        const t = {
+            tr: { 
+                m:["ANASAYFA","HİZMETLER","VİZYON","REFERANSLAR","FİYATLAR"], 
+                hero:"PROFESYONEL DİJİTAL AJANS", 
+                ty:["Kreatif Web Tasarım.", "Markanızı Büyüten Çözümler.", "Dijitalin Gücü."],
+                vis:"Tasarımın evrensel bir dil olduğuna inanıyoruz!",
+                cult:"Çünkü iyi bir tasarım, farklı kültürlerdeki insanları bile etkilemeyi başarır.",
+                srv_h:"Hizmetlerimizi Keşfedin", 
+                srv_sub:"Büyük bir ekip, küresel bir vizyon! İşletmenizin tüm dijital ihtiyaçlarını tek bir çatı altında topluyoruz.",
+                sg:["SEO","UI & UX","Web Tasarım","Web Yazılım","E-Ticaret"],
+                fi_h:"İlk izlenim son şansınız olabilir.",
+                fi_sub:"Her bir piksel, her bir renk, tasarımın karakterini belirler ve ziyaretçisine bir hikaye anlatır.",
+                fi_p:"Kurumsal kimliğiniz, markanızın ruhudur ve bu ruhu dijital dünyada doğru bir şekilde yansıtmak, müşteri güveni ve marka sadakati açısından hayati öneme sahiptir. Premium bir web sitesi tasarlamak, bu kimliği zarif ve etkileyici bir şekilde sergilemenin en etkili yoludur.",
+                fi_btn:"Bizimle Tanışın",
+                ref_h:"Referanslarımız",
+                st_t:["Profesyonel Proje","Hizmet Verilen Ülke","Müşteri Memnuniyeti"],
+                prc_h:"Paketler", p1t:"BAŞLANGIÇ", p2t:"PROFESYONEL", sel:"Seç",
+                p1f:["Kurumsal Tasarım","Mobil Uyumlu","Temel SEO"],
+                p2f:["Özel Yönetim Paneli","Gelişmiş SEO","Sosyal Medya","7/24 Destek"]
+            },
+            en: { 
+                m:["HOME","SERVICES","VISION","PORTFOLIO","PRICING"], 
+                hero:"PROFESSIONAL DIGITAL AGENCY", 
+                ty:["Creative Web Design.", "Solutions Growing Your Brand.", "Power of Digital."],
+                vis:"We believe design is a universal language!",
+                cult:"Because good design manages to influence people from different cultures.",
+                srv_h:"Discover Our Services", 
+                srv_sub:"A big team, a global vision! We gather all your business needs under one roof.",
+                sg:["SEO","UI & UX","Web Design","Web Dev","E-Commerce"],
+                fi_h:"First impression might be your last chance.",
+                fi_sub:"Every pixel, every color determines the character of the design and tells a story to its visitor.",
+                fi_p:"Your corporate identity is the soul of your brand, and reflecting this soul correctly in the digital world is vital for customer trust and brand loyalty. Designing a premium website is the most effective way to exhibit this identity elegantly.",
+                fi_btn:"Meet Us",
+                ref_h:"Our References",
+                st_t:["Professional Projects","Countries Served","Customer Satisfaction"],
+                prc_h:"Packages", p1t:"STARTER", p2t:"PROFESSIONAL", sel:"Select",
+                p1f:["Corporate Design","Mobile Friendly","Basic SEO"],
+                p2f:["Custom Admin Panel","Advanced SEO","Social Media","24/7 Support"]
+            },
+            de: { 
+                m:["STARTSEITE","DIENSTLEISTUNGEN","VISION","REFERENZEN","PREISE"], 
+                hero:"PROFESSIONELLE DIGITALAGENTUR", 
+                ty:["Kreatives Webdesign.", "Lösungen für Ihr Wachstum.", "Die Kraft des Digitalen."],
+                vis:"Wir glauben, dass Design eine universelle Sprache ist!",
+                cult:"Denn gutes Design schafft es, Menschen aus verschiedenen Kulturen zu beeinflussen.",
+                srv_h:"Entdecken Sie unsere Dienstleistungen", 
+                srv_sub:"Ein großes Team, eine globale Vision! Wir bündeln alle Ihre Geschäftsanforderungen unter einem Dach.",
+                sg:["SEO","UI & UX","Webdesign","Webentwicklung","E-Commerce"],
+                fi_h:"Der erste Eindruck könnte Ihre letzte Chance sein.",
+                fi_sub:"Jedes Pixel, jede Farbe bestimmt den Charakter des Designs und erzählt dem Besucher eine Geschichte.",
+                fi_p:"Ihre Corporate Identity ist die Seele Ihrer Marke. Diese Seele in der digitalen Welt richtig widerzuspiegeln, ist entscheidend. Eine Premium-Website ist der effektivste Weg, diese Identität elegant zu präsentieren.",
+                fi_btn:"Treffen Sie Uns",
+                ref_h:"Unsere Referenzen",
+                st_t:["Professionelle Projekte","Betreute Länder","Kundenzufriedenheit"],
+                prc_h:"Pakete", p1t:"START", p2t:"PROFI", sel:"Auswählen",
+                p1f:["Corporate Design","Mobilfreundlich","Basis-SEO"],
+                p2f:["Admin Panel","Erweitertes SEO","Social Media","24/7 Support"]
+            },
+            es: { 
+                m:["INICIO","SERVICIOS","VISIÓN","PORTAFOLIO","PRECIOS"], 
+                hero:"AGENCIA DIGITAL PROFESIONAL", 
+                ty:["Diseño Web Creativo.", "Soluciones que hacen crecer su marca.", "El poder de lo digital."],
+                vis:"¡Creemos que el diseño es un lenguaje universal!",
+                cult:"Porque un buen diseño logra influir en personas de diferentes culturas.",
+                srv_h:"Descubra Nuestros Servicios", 
+                srv_sub:"¡Un gran equipo, una visión global! Reunimos todas las necesidades de su negocio bajo un mismo techo.",
+                sg:["SEO","UI & UX","Diseño Web","Desarrollo Web","Comercio Electrónico"],
+                fi_h:"La primera impresión podría ser su última oportunidad.",
+                fi_sub:"Cada píxel, cada color determina el carácter del diseño y cuenta una historia a su visitante.",
+                fi_p:"Su identidad corporativa es el alma de su marca, y reflejar esta alma correctamente en el mundo digital es vital para la confianza del cliente. Diseñar un sitio web premium es la forma más efectiva de exhibir esta identidad con elegancia.",
+                fi_btn:"Conócenos",
+                ref_h:"Nuestras Referencias",
+                st_t:["Proyectos Profesionales","Países Servidos","Satisfacción del Cliente"],
+                prc_h:"Paquetes", p1t:"INICIAL", p2t:"PROFESIONAL", sel:"Seleccionar",
+                p1f:["Diseño Corporativo","Móvil Compatible","SEO Básico"],
+                p2f:["Panel de Admin","SEO Avanzado","Redes Sociales","Soporte 24/7"]
+            }
+        };
+
+        function setLang(l) {
+            const d = t[l];
+            const links = document.querySelectorAll('.nav-links a');
+            links[0].innerText = d.m[0]; links[1].innerText = d.m[1]; links[2].innerText = d.m[2]; links[3].innerText = d.m[3]; links[4].innerText = d.m[4];
+            
+            document.getElementById('hero-st').innerText = d.hero;
+            document.getElementById('txt-vision').innerText = d.vis;
+            document.getElementById('txt-culture').innerText = d.cult;
+            document.getElementById('srv-h').innerText = d.srv_h;
+            document.getElementById('srv-sub').innerText = d.srv_sub;
+            
+            for(let i=0; i<5; i++) {
+                document.getElementById('sg-'+(i+1)).innerText = d.sg[i];
+            }
+
+            document.getElementById('fi-h').innerText = d.fi_h;
+            document.getElementById('fi-sub').innerText = d.fi_sub;
+            document.getElementById('fi-p').innerText = d.fi_p;
+            document.getElementById('fi-btn').innerText = d.fi_btn;
+            
+            document.getElementById('st-t1').innerText = d.st_t[0];
+            document.getElementById('st-t2').innerText = d.st_t[1];
+            document.getElementById('st-t3').innerText = d.st_t[2];
+
+            document.getElementById('ref-h').innerText = d.ref_h;
+            document.getElementById('prc-h').innerText = d.prc_h;
+            
+            document.getElementById('p1-t').innerText = d.p1t;
+            document.getElementById('p2-t').innerText = d.p2t;
+            document.getElementById('p-btn1').innerText = d.sel;
+            document.getElementById('p-btn2').innerText = d.sel;
+            
+            document.getElementById('p1-f1').innerText = d.p1f[0];
+            document.getElementById('p1-f2').innerText = d.p1f[1];
+            document.getElementById('p1-f3').innerText = d.p1f[2];
+            
+            document.getElementById('p2-f1').innerText = d.p2f[0];
+            document.getElementById('p2-f2').innerText = d.p2f[1];
+            document.getElementById('p2-f3').innerText = d.p2f[2];
+            document.getElementById('p2-f4').innerText = d.p2f[3];
+
+            // --- RESET TYPEWRITER FOR NEW LANGUAGE ---
+            if(typeTimeout) clearTimeout(typeTimeout); // Stop current typing
+            texts = d.ty; // Update texts array
+            count = 0; 
+            index = 0; 
+            currentText = ""; 
+            letter = ""; 
+            isTyping = false;
+            document.getElementById('typing-text').textContent = ""; // Clear screen
+            initTypewriter(); // Restart
+        }
+    </script>
+</body>
+</html>
